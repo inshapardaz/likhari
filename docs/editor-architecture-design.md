@@ -180,8 +180,13 @@ class PoetryBlockNode extends ElementNode {
 ### 3.4 `PageBreakNode` (extends `DecoratorNode`, no editable content)
 
 - Renders a visible divider in-editor; exports to CSS `page-break-after: always` in
-  HTML, a custom fence in the Markdown dialect, and is dropped (or converted to a
-  paragraph break) in plain text.
+  likhari's own HTML/print output, the `::pagebreak` directive in the Markdown dialect, and is
+  dropped (or converted to a paragraph break) in plain text.
+- The Markdown form is the primary interchange format; a consumer rendering it as an EPUB or in
+  a reflowable reading system (not likhari's own HTML export) must *not* reuse the visible
+  `page-break-after` styling — see markdown-dialect.md's "`::pagebreak` downstream contract" for
+  the invisible-but-countable (EPUB3 `epub:type="pagebreak"` / ARIA `role="doc-pagebreak"`)
+  rendering those consumers are expected to follow instead.
 
 ### 3.5 `ImageNode` (extends `DecoratorNode`)
 

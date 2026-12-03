@@ -154,7 +154,7 @@ an explicit **extended Markdown dialect** up front rather than discovering gaps 
 | Headings (H1–H6) | `@lexical/rich-text` `HeadingNode`, tags `h1`–`h6` |
 | Quote | `@lexical/rich-text` `QuoteNode` |
 | Horizontal rule | `@lexical/react` `HorizontalRuleNode` |
-| Page break | **Custom node** (`PageBreakNode`) — no Lexical built-in; renders as a visible marker in-editor and as CSS `page-break-after: always` / an explicit block in export formats. Relevant mainly for print/PDF export and paginated Word-style documents. |
+| Page break | **Custom node** (`PageBreakNode`) — no Lexical built-in; renders as a visible marker in-editor, and as CSS `page-break-after: always` in likhari's own HTML/print export. Serializes to the `::pagebreak` Markdown directive (see markdown-dialect.md), which is the primary interchange form; downstream consumers that turn it into an EPUB or a reflowable reading system render it as an invisible, non-flow-breaking but countable marker (EPUB3 `epub:type="pagebreak"` / ARIA `role="doc-pagebreak"`) rather than reusing likhari's own visible/print styling — see markdown-dialect.md's "`::pagebreak` downstream contract" for the full rule. |
 
 ### 4.4 Alignment & indentation
 

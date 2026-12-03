@@ -60,6 +60,27 @@ markup. The wrapper is omitted entirely when nothing needs saying.
 
 An image whose source is a `data:` URI is imported as *embedded*, any other as *linked*.
 
+**`::pagebreak` downstream contract.** This marker only says "a page boundary exists here" — it
+carries no opinion about how that boundary should look in a given output format, and each
+consumer renders it according to what that format's own convention for a page break is:
+
+- likhari's own HTML/print export renders it as a **visible** divider (`data-likhari-page-break`
+  + CSS `page-break-after: always`), because that output is print/PDF-oriented and a visible,
+  flow-breaking page turn is exactly what print wants.
+- A consumer generating an **EPUB** (e.g. the `api` repo's EPUB export) or rendering it in a
+  reflowable **reading system** (e.g. the `qari` reader) must instead follow the EPUB3/ARIA
+  convention for page breaks: an **invisible**, **non-flow-breaking** marker that is still
+  **countable** as a page — typically an empty element such as
+  `<span epub:type="pagebreak" role="doc-pagebreak" id="pageN" aria-label="N"/>`, optionally
+  registered in the EPUB's page-list nav document. It must not render as visible content, and
+  must not force a layout/column break, since reflowable EPUB pagination is reader-determined,
+  not author-determined.
+
+Consumers should not invent their own rendering for this marker independently — the two
+interpretations above (print-visual vs. EPUB-invisible-but-countable) are the only ones in use
+across this platform's repos, and which one applies depends on the output format, not on the
+consumer.
+
 **Empty paragraphs at the end.** Markdown cannot say an empty paragraph (a blank line only
 separates paragraphs), so empty paragraphs are normally dropped on export. The exception is a
 run of them at the **end of the document**, which marks where the last paragraph of a page ends
